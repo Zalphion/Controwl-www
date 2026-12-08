@@ -20,7 +20,20 @@ dependencies {
 val siteDir = layout.buildDirectory.dir("site")
 val indexHtml = siteDir.map { it.file("index.html") }
 
-val generateHtml = tasks.register<JavaExec>("generateHtml") {
+abstract class GenerateHtmlTask : JavaExec() {
+    @get:Input
+    @get:Option(option = "environment", description = "Configures the Paddle billing environment (e.g. sandbox, live)")
+    abstract val paddleEnvironment: Property<String>
+
+    init {
+        paddleEnvironment.convention("sandbox")
+        argumentProviders.add(CommandLineArgumentProvider {
+            listOf(paddleEnvironment.get())
+        })
+    }
+}
+
+val generateHtml = tasks.register<GenerateHtmlTask>("generateHtml") {
     group = "site"
     description = "Generate index.html in site dir"
 
@@ -57,20 +70,19 @@ val assets = tasks.register<Sync>("assets") {
     val runtimeFiles = configurations.runtimeClasspath
 
     from("assets")
-    for ((artifactName, targetSubDir, includePattern, sourceSubDir) in webjarRules) {
+    for (rule in webjarRules) {
         from(runtimeFiles.map { cp ->
-            cp.filter { it.name.startsWith(artifactName) && it.name.endsWith(".jar") }
-                .map { zipTree(it) }
+            cp.filter { it.name.startsWith(rule.artifactName) && it.name.endsWith(".jar") }.map { zipTree(it) }
         }) {
-            val subPathPrefix = if (sourceSubDir.isNotEmpty()) "$sourceSubDir/" else ""
-            val fullInclude = "META-INF/resources/webjars/$artifactName/*/$subPathPrefix$includePattern"
-            val regex = Regex("^META-INF/resources/webjars/${Regex.escape(artifactName)}/[^/]+/$subPathPrefix(.*)$")
+            val subPathPrefix = if (rule.sourceSubDir.isNotEmpty()) "${rule.sourceSubDir}/" else ""
+            val fullInclude = "META-INF/resources/webjars/${rule.artifactName}/*/$subPathPrefix${rule.includePattern}"
+            val regex = Regex("^META-INF/resources/webjars/${Regex.escape(rule.artifactName)}/[^/]+/$subPathPrefix(.*)$")
 
             include(fullInclude)
             eachFile {
                 val match = regex.matchEntire(path)
                 if (match != null) {
-                    path = "$targetSubDir/${match.groupValues[1]}"
+                    path = "${rule.targetSubDir}/${match.groupValues[1]}"
                 } else {
                     exclude()
                 }

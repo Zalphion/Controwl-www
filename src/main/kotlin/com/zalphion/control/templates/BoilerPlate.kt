@@ -1,6 +1,6 @@
 package com.zalphion.control.templates
 
-import com.zalphion.control.model.PaddleEnvironment
+import com.zalphion.control.model.PaddleConfig
 import kotlinx.html.BODY
 import kotlinx.html.HEAD
 import kotlinx.html.link
@@ -39,29 +39,26 @@ fun HEAD.boilerPlate() {
         rel = "stylesheet"
     }
     link {
-        href = "assets/glightbox/css/glightbox.min.css"
-        rel = "stylesheet"
-    }
-    link {
         href = "assets/css/main.css"
         rel = "stylesheet"
     }
 }
 
-fun BODY.boilerPlate(paddleEnvironment: PaddleEnvironment) {
+fun BODY.boilerPlate(paddleConfig: PaddleConfig) {
     script(src="assets/bootstrap/js/bootstrap.bundle.min.js") {}
-    script(src="assets/glightbox/js/glightbox.min.js") {}
     script(src="assets/alpinejs/cdn.min.js") {
         defer = true
     }
 
     script(src="assets/js/main.js") {}
+
+    script(src="https://cdn.paddle.com/paddle/v2/paddle.js") {}
     script {
         unsafe {
             raw("""
-                Paddle.Environment.set('${paddleEnvironment.name}');
+                Paddle.Environment.set('${paddleConfig.environment}');
                 Paddle.Initialize({
-                    token: '${paddleEnvironment.token}'
+                    token: '${paddleConfig.clientToken}'
                 });
             """.trimIndent())
         }

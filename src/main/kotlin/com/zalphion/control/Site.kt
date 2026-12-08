@@ -1,9 +1,10 @@
 package com.zalphion.control
 
 import com.zalphion.control.model.LinkData
-import com.zalphion.control.model.PaddleEnvironment
+import com.zalphion.control.model.PaddleConfig
 import com.zalphion.control.model.SectionId
 import com.zalphion.control.sections.featuresSection
+import com.zalphion.control.sections.pricingSection
 import com.zalphion.control.templates.pageFooter
 import com.zalphion.control.templates.pageHeader
 import com.zalphion.control.templates.pageSection
@@ -19,7 +20,7 @@ private val SECTION_COMPARE = SectionId("compare")
 private val SECTION_SDKS = SectionId("sdks")
 
 fun generateSite(
-    paddleEnvironment: PaddleEnvironment
+    paddleConfig: PaddleConfig
 ) = createHTML().html {
     head {
         boilerPlate()
@@ -68,7 +69,7 @@ fun generateSite(
         }
 
         pageSection(SECTION_PRICING, "Pricing") {
-            pricingSection()
+            pricingSection(paddleConfig)
         }
 
         pageSection(SECTION_COMPARE, "Compare Products") {
@@ -86,6 +87,6 @@ fun generateSite(
             i("bi bi-arrow-up-short")
         }
 
-        boilerPlate(paddleEnvironment)
+        boilerPlate(paddleConfig)
     }
 }

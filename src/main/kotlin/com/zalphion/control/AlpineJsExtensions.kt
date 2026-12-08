@@ -41,6 +41,10 @@ var HTMLTag.xShow: String?
     get() = attributes["x-show"]
     set(value) { if (value != null) attributes["x-show"] = value else attributes.remove("x-show") }
 
+var HTMLTag.xInit: String?
+    get() = attributes["x-init"]
+    set(value) { if (value != null) attributes["x-init"] = value else attributes.remove("x-init") }
+
 class TEMPLATE(
     initialAttributes : Map<String, String>,
     override val consumer: TagConsumer<*>
