@@ -3,6 +3,7 @@ package com.zalphion.control.sections
 import com.zalphion.control.APP_URI
 import com.zalphion.control.alpineClasses
 import com.zalphion.control.alpineDebugXData
+import com.zalphion.control.lib.ariaLabel
 import com.zalphion.control.model.PaddleConfig
 import com.zalphion.control.xData
 import com.zalphion.control.xIf
@@ -78,7 +79,7 @@ fun FlowContent.pricingSection(
             }
             label("switch m-0") {
                 input(InputType.checkBox) {
-                    attributes["aria-label"] = "Edition"
+                    ariaLabel = "Edition"
                     xModel = FLAG_HOSTED
                 }
                 span("slider")
@@ -117,7 +118,7 @@ fun FlowContent.pricingSection(
             price(
                 name = "Standard",
                 description = "Unlock Unlimited Access",
-                priceId = config.cloudStandardPriceId,
+                priceId = config.hostedStandardPriceId,
                 recommended = true,
                 featuresHeading = "Everything in Free, plus:",
                 features = listOf(
@@ -129,7 +130,7 @@ fun FlowContent.pricingSection(
             price(
                 name = "Ultimate",
                 description = "For Larger Teams with More Requirements",
-                priceId = config.cloudUltimatePriceId,
+                priceId = config.hostedUltimatePriceId,
                 featuresHeading = "Everything in Standard, plus:",
                 features = listOf(
                     "Priority Support"
@@ -155,7 +156,7 @@ fun FlowContent.pricingSection(
             price(
                 name = "Standard",
                 description = "Unlock Unlimited Access",
-                priceId = config.hostedStandardPriceId,
+                priceId = config.cloudStandardPriceId,
                 recommended = true,
                 featuresHeading = "Everything in Free, plus:",
                 features = listOf(
@@ -168,7 +169,7 @@ fun FlowContent.pricingSection(
             price(
                 name = "Ultimate",
                 description = "For Larger Teams with More Requirements",
-                priceId = config.hostedUltimatePriceId,
+                priceId = config.cloudUltimatePriceId,
                 featuresHeading = "Everything in Standard, plus:",
                 features = listOf(
                     "365 Day Audit Log Retention",

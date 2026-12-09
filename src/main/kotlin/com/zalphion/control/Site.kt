@@ -3,8 +3,10 @@ package com.zalphion.control
 import com.zalphion.control.model.LinkData
 import com.zalphion.control.model.PaddleConfig
 import com.zalphion.control.model.SectionId
+import com.zalphion.control.sections.compareSection
 import com.zalphion.control.sections.featuresSection
 import com.zalphion.control.sections.pricingSection
+import com.zalphion.control.sections.sdkSection
 import com.zalphion.control.templates.pageFooter
 import com.zalphion.control.templates.pageHeader
 import com.zalphion.control.templates.pageSection
@@ -53,7 +55,7 @@ fun generateSite(
             LinkData("Features", SECTION_FEATURES.toAnchor()),
             LinkData("SDKs", SECTION_SDKS.toAnchor()),
             LinkData("Pricing", SECTION_PRICING.toAnchor()),
-            LinkData("Compare Products", SECTION_COMPARE.toAnchor())
+            LinkData("Comparison", SECTION_COMPARE.toAnchor())
         )
 
         pageSection(SECTION_ABOUT, "About") {
@@ -62,25 +64,26 @@ fun generateSite(
 
         pageSection(SECTION_FEATURES, "Features") {
             featuresSection()
+            // TODO coming soon
         }
 
         pageSection(SECTION_SDKS, "SDKs") {
-            +"SDKs"
+            sdkSection()
         }
 
         pageSection(SECTION_PRICING, "Pricing") {
             pricingSection(paddleConfig)
         }
 
-        pageSection(SECTION_COMPARE, "Compare Products") {
-            +"Compare Products"
+        pageSection(SECTION_COMPARE, "Comparison") {
+            compareSection()
         }
 
         pageFooter(
-            socialLinks = listOf(
-                LinkData(label = "GitHub", uri = "https://github.com/Zalphion", iconClass = "bi bi-github")
-            ),
-            navs = emptyList()
+            LinkData(label = "Site Repository", uri = "https://github.com/Zalphion", iconClass = "bi bi-github"),
+            LinkData(label = "Terms of Service", uri = "/terms.html"),
+            LinkData(label = "AI Policy", uri = "/ai.html"),
+            LinkData(label = "Privacy Policy", uri = "/privacy.html")
         )
 
         a(href = "#", classes = "scroll-top d-flex align-items-center justify-content-center") {

@@ -407,249 +407,40 @@ h6 {
 /*--------------------------------------------------------------
 # Global Footer
 --------------------------------------------------------------*/
-.footer {
-  color: var(--default-color);
-  background-color: var(--background-color);
-  font-size: 14px;
-  padding: 60px 0 30px;
-  position: relative;
+
+footer {
+    color: var(--default-color);
+    background-color: var(--background-color);
+    font-size: 14px;
+    padding: 25 0 20px;
+    position: relative;
+    border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
-.footer .footer-top {
-  padding-bottom: 40px;
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+footer .copyright {
+    margin-bottom: 0;
+    font-size: 13px;
 }
 
-.footer .footer-info .logo {
-  line-height: 1;
+footer .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-end;
 }
 
-.footer .footer-info .logo span {
-  color: var(--heading-color);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  font-family: var(--heading-font);
-}
-
-.footer .footer-info p {
-  margin-bottom: 0;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.footer .social-links {
-  display: flex;
-  gap: 12px;
-}
-
-.footer .social-links a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background-color: color-mix(in srgb, var(--default-color), transparent 95%);
-  font-size: 16px;
-  color: var(--default-color);
-  transition: all 0.3s ease;
-}
-
-.footer .social-links a:hover {
-  color: var(--contrast-color);
-  background-color: var(--accent-color);
-  transform: translateY(-3px);
-}
-
-.footer h4 {
-  font-size: 16px;
-  font-weight: 600;
-  position: relative;
-  padding-bottom: 12px;
-  margin-bottom: 20px;
-}
-
-.footer h4:after {
-  content: "";
-  position: absolute;
-  display: block;
-  width: 30px;
-  height: 2px;
-  background-color: var(--accent-color);
-  bottom: 0;
-  left: 0;
-}
-
-.footer h5 {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 15px;
-}
-
-.footer .footer-links ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer .footer-links ul li {
-  padding: 8px 0;
-  display: flex;
-  align-items: center;
-}
-
-.footer .footer-links ul li:first-child {
-  padding-top: 0;
-}
-
-.footer .footer-links ul a {
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
-  display: inline-block;
-  line-height: 1.2;
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.footer .footer-links ul a:hover {
-  color: var(--accent-color);
-  transform: translateX(5px);
-}
-
-.footer .footer-newsletter p {
-  margin-bottom: 20px;
-  line-height: 1.6;
-}
-
-.footer .footer-newsletter form {
-  margin-top: 25px;
-}
-
-.footer .footer-newsletter form .position-relative {
-  display: flex;
-  margin-bottom: 15px;
-}
-
-.footer .footer-newsletter form input[type=email] {
-  height: 44px;
-  border-radius: 8px;
-  padding: 10px 15px;
-  width: 100%;
-  color: var(--default-color);
-  background-color: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
-  font-size: 14px;
-}
-
-.footer .footer-newsletter form input[type=email]:focus {
-  outline: none;
-  border-color: var(--accent-color);
-}
-
-.footer .footer-newsletter form input[type=email]::placeholder {
-  color: color-mix(in srgb, var(--default-color), transparent 70%);
-}
-
-.footer .footer-newsletter form .btn-subscribe {
-  position: absolute;
-  right: 5px;
-  top: 5px;
-  bottom: 5px;
-  border: 0;
-  background-color: var(--accent-color);
-  color: var(--contrast-color);
-  transition: 0.3s;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-}
-
-.footer .footer-newsletter form .btn-subscribe:hover {
-  background-color: color-mix(in srgb, var(--accent-color), transparent 20%);
-}
-
-.footer .footer-newsletter form .btn-subscribe i {
-  font-size: 18px;
-}
-
-.footer .footer-middle {
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-}
-
-.footer .footer-middle .payment-icons,
-.footer .footer-middle .badge-icons {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.footer .footer-middle .payment-icons i,
-.footer .footer-middle .badge-icons i {
-  font-size: 24px;
-  color: color-mix(in srgb, var(--default-color), transparent 30%);
-  transition: color 0.3s ease;
-}
-
-.footer .footer-middle .payment-icons i:hover,
-.footer .footer-middle .badge-icons i:hover {
-  color: var(--accent-color);
-}
-
-.footer .footer-bottom {
-  padding-top: 25px;
-}
-
-.footer .footer-bottom .copyright p {
-  margin-bottom: 0;
-  font-size: 13px;
-}
-
-.footer .footer-bottom .credits {
-  padding-top: 5px;
-}
-
-.footer .footer-bottom .legal-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: flex-end;
-}
-
-@media (max-width: 767.98px) {
-  .footer .footer-bottom .legal-links {
-    justify-content: center;
-    margin-bottom: 15px;
-  }
-}
-
-.footer .footer-bottom .legal-links a {
+footer .links a {
   color: color-mix(in srgb, var(--default-color), transparent 30%);
   font-size: 13px;
   transition: color 0.3s ease;
 }
 
-.footer .footer-bottom .legal-links a:hover {
+footer .links a:hover {
   color: var(--accent-color);
 }
 
-@media (max-width: 991.98px) {
-
-  .footer .footer-links,
-  .footer .footer-info {
-    margin-bottom: 30px;
-  }
-}
-
 @media (max-width: 767.98px) {
-  .footer .trust-badges {
-    text-align: left !important;
-    margin-top: 20px;
-  }
-
-  .footer .copyright,
-  .footer .credits {
+  footer .copyright {
     text-align: center;
   }
 }
@@ -686,15 +477,6 @@ h6 {
   visibility: visible;
   opacity: 1;
   bottom: 15px;
-}
-
-/*--------------------------------------------------------------
-# Disable aos animation delay on mobile devices
---------------------------------------------------------------*/
-@media screen and (max-width: 768px) {
-  [data-aos-delay] {
-    transition-delay: 0 !important;
-  }
 }
 
 /*--------------------------------------------------------------
@@ -806,7 +588,7 @@ section,
 --------------------------------------------------------------*/
 .section-title {
   text-align: center;
-  padding-bottom: 60px;
+  padding-bottom: 10px;
   position: relative;
 }
 
@@ -1574,7 +1356,7 @@ section,
 /*--------------------------------------------------------------
 # Features Cards Section
 --------------------------------------------------------------*/
-.features-cards .capability-card {
+.compare .capability-card {
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
   border-radius: 8px;
@@ -1584,19 +1366,19 @@ section,
   transition: all 0.2s ease;
 }
 
-.features-cards .capability-card:hover {
+.compare .capability-card:hover {
   border-color: color-mix(in srgb, var(--default-color), transparent 80%);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
-.features-cards .capability-card .card-header-area {
+.compare .capability-card .card-header-area {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
 }
 
-.features-cards .capability-card .icon-wrapper {
+.compare .capability-card .icon-wrapper {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1606,12 +1388,12 @@ section,
   background: color-mix(in srgb, var(--accent-color), transparent 90%);
 }
 
-.features-cards .capability-card .icon-wrapper i {
+.compare .capability-card .icon-wrapper i {
   font-size: 20px;
   color: var(--accent-color);
 }
 
-.features-cards .capability-card .card-badge {
+.compare .capability-card .card-badge {
   display: inline-flex;
   align-items: center;
   padding: 2px 10px;
@@ -1624,27 +1406,27 @@ section,
   letter-spacing: 0.02em;
 }
 
-.features-cards .capability-card h3 {
+.compare .capability-card h3 {
   font-size: 20px;
   font-weight: 600;
   margin-bottom: 12px;
   letter-spacing: -0.01em;
 }
 
-.features-cards .capability-card p {
+.compare .capability-card p {
   font-size: 14px;
   line-height: 1.7;
   color: color-mix(in srgb, var(--default-color), transparent 30%);
   margin-bottom: 20px;
 }
 
-.features-cards .capability-card .check-list {
+.compare .capability-card .check-list {
   list-style: none;
   padding: 0;
   margin: 0 0 24px 0;
 }
 
-.features-cards .capability-card .check-list li {
+.compare .capability-card .check-list li {
   display: flex;
   align-items: center;
   font-size: 14px;
@@ -1652,19 +1434,19 @@ section,
   color: color-mix(in srgb, var(--default-color), transparent 15%);
 }
 
-.features-cards .capability-card .check-list li i {
+.compare .capability-card .check-list li i {
   font-size: 16px;
   color: var(--accent-color);
   margin-right: 8px;
   flex-shrink: 0;
 }
 
-.features-cards .capability-card .card-action {
+.compare .capability-card .card-action {
   padding-top: 16px;
   border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
-.features-cards .capability-card .action-link {
+.compare .capability-card .action-link {
   display: inline-flex;
   align-items: center;
   font-size: 14px;
@@ -1673,21 +1455,21 @@ section,
   transition: color 0.2s ease;
 }
 
-.features-cards .capability-card .action-link i {
+.compare .capability-card .action-link i {
   font-size: 20px;
   margin-left: 2px;
   transition: transform 0.2s ease;
 }
 
-.features-cards .capability-card .action-link:hover {
+.compare .capability-card .action-link:hover {
   color: color-mix(in srgb, var(--accent-color), transparent 25%);
 }
 
-.features-cards .capability-card .action-link:hover i {
+.compare .capability-card .action-link:hover i {
   transform: translateX(4px);
 }
 
-.features-cards .status-tile {
+.compare .status-tile {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1700,12 +1482,12 @@ section,
   transition: all 0.2s ease;
 }
 
-.features-cards .status-tile:hover {
+.compare .status-tile:hover {
   border-color: color-mix(in srgb, var(--default-color), transparent 80%);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
-.features-cards .status-tile .tile-icon {
+.compare .status-tile .tile-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1716,19 +1498,19 @@ section,
   flex-shrink: 0;
 }
 
-.features-cards .status-tile .tile-icon i {
+.compare .status-tile .tile-icon i {
   font-size: 18px;
   color: color-mix(in srgb, var(--default-color), transparent 30%);
 }
 
-.features-cards .status-tile .tile-content h4 {
+.compare .status-tile .tile-content h4 {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 4px;
   letter-spacing: -0.01em;
 }
 
-.features-cards .status-tile .status-badge {
+.compare .status-tile .status-badge {
   display: inline-flex;
   align-items: center;
   padding: 1px 8px;
@@ -1737,36 +1519,22 @@ section,
   border-radius: 12px;
 }
 
-.features-cards .status-tile .status-badge.badge-progress {
+.compare .status-tile .status-badge.badge-progress {
   background: color-mix(in srgb, #3b82f6, transparent 90%);
   color: #3b82f6;
   border: 1px solid color-mix(in srgb, #3b82f6, transparent 70%);
 }
 
-.features-cards .status-tile .status-badge.badge-live {
+.compare .status-tile .status-badge.badge-live {
   background: color-mix(in srgb, #16a34a, transparent 90%);
   color: #16a34a;
   border: 1px solid color-mix(in srgb, #16a34a, transparent 70%);
 }
 
-.features-cards .status-tile .status-badge.badge-queued {
+.compare .status-tile .status-badge.badge-queued {
   background: color-mix(in srgb, #71717a, transparent 90%);
   color: #71717a;
   border: 1px solid color-mix(in srgb, #71717a, transparent 70%);
-}
-
-@media (max-width: 768px) {
-  .features-cards .capability-card {
-    padding: 24px;
-  }
-
-  .features-cards .capability-card h3 {
-    font-size: 18px;
-  }
-
-  .features-cards .status-tile {
-    padding: 16px 20px;
-  }
 }
 
 /*--------------------------------------------------------------
