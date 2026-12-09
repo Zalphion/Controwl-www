@@ -1,45 +1,50 @@
 package com.zalphion.control.sections
 
+import com.zalphion.control.lib.HtmlAriaRole
+import com.zalphion.control.lib.alpineOnClick
+import com.zalphion.control.lib.ariaRole
+import com.zalphion.control.lib.xData
+import com.zalphion.control.lib.xShow
 import com.zalphion.control.model.SectionId
 import com.zalphion.control.templates.featureDetails
 import com.zalphion.control.templates.featureHeader
 import kotlinx.html.*
 
 fun FlowContent.featuresSection() {
-    val sectionFlags = SectionId("flags")
-    val sectionProperties = SectionId("properties")
-    val sectionHosted = SectionId("hosted")
-
     div("row g-4") {
+        xData = "{ selected: 'flags' }"
+
         div("col-lg-3") {
             div("sidebar-nav") {
                 ul("nav nav-pills flex-column") {
-                    role = "tablist"
+                    ariaRole = HtmlAriaRole.TabList
 
                     li("nav-item") {
-                        role = "presentation"
+                        ariaRole = HtmlAriaRole.Presentation
                         featureHeader(
-                            detailsId = sectionFlags,
                             title = "Feature Flags",
-                            subtitle = "Make Releases Intentional",
-                            active = true
-                        )
+                            subtitle = "Make Releases Intentional"
+                        ) {
+                            alpineOnClick("selected = 'flags'")
+                        }
                     }
                     li("nav-item") {
-                        role = "presentation"
+                        ariaRole = HtmlAriaRole.Presentation
                         featureHeader(
-                            detailsId = sectionProperties,
                             title = "Application Properties",
                             subtitle = "Remote Config"
-                        )
+                        ) {
+                            alpineOnClick("selected = 'properties'")
+                        }
                     }
                     li("nav-item") {
-                        role = "presentation"
+                        ariaRole = HtmlAriaRole.Presentation
                         featureHeader(
-                            detailsId = sectionHosted,
                             title = "Self-Hosting",
                             subtitle = "Fully control access and availability"
-                        )
+                        ) {
+                            alpineOnClick("selected = 'hosted'")
+                        }
                     }
                 }
             }
@@ -47,28 +52,29 @@ fun FlowContent.featuresSection() {
 
         div("col-lg-9") {
             div("tab-content") {
-
                 featureDetails(
-                    detailsId = sectionFlags,
                     title = "Feature Flags",
                     description = "Advanced Targeting Rules",
                     details = listOf(
                         "Audiences",
                         "Subject Overrides",
                         "Boolean Logic Subject Attributes"
-                    ),
-                    active = true
-                )
+                    )
+                ) {
+                    xShow = "selected == 'flags'"
+                }
                 featureDetails(
-                    detailsId = sectionProperties,
                     title = "Application Properties",
                     description = "Subscribe your application to configuration changes; make updates quickly and without interruption"
-                )
+                ) {
+                    xShow = "selected == 'properties'"
+                }
                 featureDetails(
-                    detailsId = sectionHosted,
                     title = "Self-Hosting",
                     description = "Fully control access and availability"
-                )
+                ) {
+                    xShow = "selected == 'hosted'"
+                }
             }
         }
     }

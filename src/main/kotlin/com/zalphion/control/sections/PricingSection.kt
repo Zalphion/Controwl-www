@@ -1,15 +1,15 @@
 package com.zalphion.control.sections
 
 import com.zalphion.control.APP_URI
-import com.zalphion.control.alpineClasses
-import com.zalphion.control.alpineDebugXData
+import com.zalphion.control.lib.alpineClasses
+import com.zalphion.control.lib.alpineDebugXData
 import com.zalphion.control.lib.ariaLabel
 import com.zalphion.control.model.PaddleConfig
-import com.zalphion.control.xData
-import com.zalphion.control.xIf
-import com.zalphion.control.xInit
-import com.zalphion.control.xModel
-import com.zalphion.control.xText
+import com.zalphion.control.lib.xData
+import com.zalphion.control.lib.xIf
+import com.zalphion.control.lib.xInit
+import com.zalphion.control.lib.xModel
+import com.zalphion.control.lib.xText
 import kotlinx.html.*
 
 private const val FLAG_HOSTED = "hosted"
@@ -71,8 +71,8 @@ fun FlowContent.pricingSection(
 
     alpineDebugXData(debug = debug)
 
-    div("pricing-toggle-container text-center mb-5") {
-        div("pricing-toggle d-inline-flex align-items-center gap-3") {
+    div("text-center mb-5") {
+        div("price-toggle d-inline-flex align-items-center gap-3") {
             span {
                 alpineClasses("active" to "!$FLAG_HOSTED")
                 +"Cloud"
@@ -188,7 +188,7 @@ private fun FlowContent.price(
     features: List<String>,
     recommended: Boolean = false
 ) = div("col-lg-4 col-md-6") {
-    article("plan-card h-100") {
+    article("price-card h-100") {
         if (recommended) {
             classes += "recommended"
             div("recommended-tag") {
@@ -196,11 +196,11 @@ private fun FlowContent.price(
             }
         }
 
-        div("plan-header") {
-            span("plan-label") {
+        div("price-header") {
+            span("price-label") {
                 +name
             }
-            div("plan-price") {
+            div("price") {
                 span("amount") {
                     sup {
                         xText = "getCurrencySymbol()"
@@ -223,9 +223,9 @@ private fun FlowContent.price(
                     +"per month"
                 }
             }
-            p { +description }
+            p("price-desc") { +description }
         }
-        div("plan-body") {
+        div("price-body") {
             p("features-heading") {
                 +featuresHeading
             }
@@ -238,9 +238,9 @@ private fun FlowContent.price(
                 }
             }
         }
-        div("plan-footer") {
+        div("price-footer") {
             a(classes = "btn") {
-                classes += if (recommended) "btn-plan-primary" else "btn-plan-secondary"
+                classes += if (recommended) "btn-price-primary" else "btn-price-secondary"
                 href = APP_URI
                 +"Get Started"
             }

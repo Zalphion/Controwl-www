@@ -12,14 +12,15 @@ fun FlowContent.pageHeader(vararg links: LinkData) = header {
     div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
         a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
             href = "index.html"
+            img {
+                src = "/static/img/icon.png"
+            }
             h1("sitename") {
                 +APP_NAME
             }
         }
 
         nav("navmenu") {
-            id = "navmenu"
-
             ul {
                 for ((label, uri) in links) {
                     li {

@@ -31,26 +31,25 @@ fun HEAD.boilerPlate() {
 
     // CSS
     link {
-        href = "assets/bootstrap/css/bootstrap.min.css"
+        href = "/static/bootstrap/css/bootstrap.min.css"
         rel = "stylesheet"
     }
     link {
-        href = "assets/bootstrap-icons/font/bootstrap-icons.css"
+        href = "/static/bootstrap-icons/font/bootstrap-icons.css"
         rel = "stylesheet"
     }
     link {
-        href = "assets/css/main.css"
+        href = "/static/css/main.css"
         rel = "stylesheet"
     }
 }
 
 fun BODY.boilerPlate(paddleConfig: PaddleConfig) {
-    script(src="assets/bootstrap/js/bootstrap.bundle.min.js") {}
-    script(src="assets/alpinejs/cdn.min.js") {
+    script(src="/static/alpinejs/cdn.min.js") {
         defer = true
     }
 
-    script(src="assets/js/main.js") {}
+    script(src="/static/js/main.js") {}
 
     script(src="https://cdn.paddle.com/paddle/v2/paddle.js") {}
     script {

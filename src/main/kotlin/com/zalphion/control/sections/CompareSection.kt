@@ -2,7 +2,7 @@ package com.zalphion.control.sections
 
 import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
-import com.zalphion.control.templates.card
+import com.zalphion.control.templates.capabilityCard
 import kotlinx.html.*
 
 fun FlowContent.compareSection() {
@@ -12,7 +12,7 @@ fun FlowContent.compareSection() {
                 header = {
                     a(href = "https://configcat.com") {
                         img {
-                            src = "/assets/img/logo-configcat.svg"
+                            src = "/static/img/logo-configcat.svg"
                             height = "32px"
                         }
                     }
@@ -30,7 +30,7 @@ fun FlowContent.compareSection() {
                 header = {
                     a(href = "https://launchdarkly.com") {
                         img {
-                            src = "/assets/img/logo-launch-darkly.svg"
+                            src = "/static/img/logo-launch-darkly.svg"
                             height = "32px"
                         }
                     }
@@ -50,7 +50,7 @@ fun FlowContent.compareSection() {
                 header = {
                     a(href = "https://www.getunleash.io") {
                         img {
-                            src = "/assets/img/logo-unleash.svg"
+                            src = "/static/img/logo-unleash.svg"
                             height = "32px"
                         }
                     }
@@ -69,7 +69,7 @@ fun FlowContent.compareSection() {
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
                         img {
-                            src = "/assets/img/icon.svg"
+                            src = "/static/img/icon.svg"
                             height = "32px"
                         }
                         h3("mb-0") {
@@ -103,7 +103,7 @@ private fun FlowContent.competitorCard(
     sdks: String,
     action: (DIV.() -> Unit)? = null,
     critique: P.() -> Unit
-) = card(
+) = capabilityCard(
     header = header,
     content = critique,
     features = listOf(

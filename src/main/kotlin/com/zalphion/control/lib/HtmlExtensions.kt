@@ -90,5 +90,5 @@ var HTMLTag.ariaRole: HtmlAriaRole?
 
 enum class HtmlAriaRole {
     Button, TextBox, Article, Time, Group, TabList, Tab, TabPanel, Navigation, Heading, Status, Region, Alert,
-    Table, Row, List, ListItem, Link, Paragraph, ComboBox
+    Table, Row, List, ListItem, Link, Paragraph, ComboBox, Presentation
 }

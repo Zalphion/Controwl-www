@@ -11,7 +11,7 @@ fun FlowContent.sdkSection() {
         sdkTile(
             name = "Java/Kotlin (JVM)",
             sdkUri = "https://github.com/Zalphion/Controwl-sdk-jvm",
-            iconUri = "/assets/img/icon-kotlin.svg",
+            iconUri = "/static/img/icon-kotlin.svg",
             polishLevel = PolishLevel.Elite
         )
     }
@@ -19,7 +19,7 @@ fun FlowContent.sdkSection() {
         sdkTile(
             name = "Python",
             sdkUri = "https://github.com/Zalphion/Controwl-sdk-python",
-            iconUri = "/assets/img/icon-python.svg",
+            iconUri = "/static/img/icon-python.svg",
             polishLevel = PolishLevel.Standard
         )
     }
@@ -27,7 +27,7 @@ fun FlowContent.sdkSection() {
         sdkTile(
             name = "Go",
             sdkUri = "https://github.com/Zalphion/Controwl-sdk-go",
-            iconUri = "/assets/img/icon-go.svg",
+            iconUri = "/static/img/icon-go.svg",
             polishLevel = PolishLevel.Essential
         )
     }

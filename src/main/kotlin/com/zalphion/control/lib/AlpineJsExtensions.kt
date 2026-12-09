@@ -1,4 +1,4 @@
-package com.zalphion.control
+package com.zalphion.control.lib
 
 import kotlinx.html.FlowContent
 import kotlinx.html.HTMLTag
@@ -11,11 +11,9 @@ import kotlinx.html.TagConsumer
 import kotlinx.html.attributesMapOf
 import kotlinx.html.p
 import kotlinx.html.visit
-import kotlin.apply
 import kotlin.collections.joinToString
 import kotlin.collections.set
 import kotlin.text.orEmpty
-import kotlin.text.replace
 
 fun FlowContent.alpineOnClick(js: String) {
     attributes["@click"] = js

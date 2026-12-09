@@ -1,0 +1,42 @@
+footer {
+    color: var(--default-color);
+    background-color: var(--background-color);
+    font-size: 14px;
+    padding: 20px 0 10px;
+    position: relative;
+    border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+
+    .copyright {
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: flex-end;
+
+        @media (max-width: 767.98px) {
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: color-mix(in srgb, var(--default-color), transparent 30%);
+            font-size: 13px;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: var(--accent-color);
+            }
+        }
+    }
+}
+
+
+@media (max-width: 767.98px) {
+    .copyright {
+        text-align: center;
+    }
+}

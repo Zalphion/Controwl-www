@@ -1,0 +1,12 @@
+// out: ../css/main.css
+// You can use the "Easy Compile" VS Code extension to easily compile the scss files https://marketplace.visualstudio.com/items?itemName=refgd.easy-compile
+
+@use './variables';
+
+@use './layouts/general';
+@use './layouts/header';
+@use './layouts/navmenu';
+@use './layouts/footer';
+@use './layouts/page-titles';
+@use './sections';
+@use './components';

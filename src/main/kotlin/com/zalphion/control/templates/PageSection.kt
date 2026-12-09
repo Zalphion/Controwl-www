@@ -10,7 +10,6 @@ fun FlowContent.pageSection(
     block: DIV.() -> Unit
 ) = section("section") {
     id = sectionId.value
-    classes += sectionId.value
 
     div("container section-title") {
 

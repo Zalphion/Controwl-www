@@ -1,0 +1,67 @@
+.status-tile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+    border-radius: 8px;
+    padding: 20px 24px;
+    height: 100%;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--default-color), transparent 95%);
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--default-color), transparent 90%);
+    }
+
+    .tile-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--default-color), transparent 94%);
+        flex-shrink: 0;
+
+        i {
+            font-size: 18px;
+            color: color-mix(in srgb, var(--default-color), transparent 30%);
+        }
+    }
+
+    .tile-content h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        letter-spacing: -0.01em;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 8px;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 12px;
+
+        .badge-progress {
+            background: color-mix(in srgb, #3b82f6, transparent 90%);
+            color: #3b82f6;
+            border: 1px solid color-mix(in srgb, #3b82f6, transparent 70%);
+        }
+
+        .badge-live {
+            background: color-mix(in srgb, #16a34a, transparent 90%);
+            color: #16a34a;
+            border: 1px solid color-mix(in srgb, #16a34a, transparent 70%);
+        }
+
+        .badge-queued {
+            background: color-mix(in srgb, #71717a, transparent 90%);
+            color: #71717a;
+            border: 1px solid color-mix(in srgb, #71717a, transparent 70%);
+        }
+    }
+}

@@ -2,6 +2,6 @@ package com.zalphion.control.model
 
 @JvmInline
 value class SectionId(val value: String) {
-    fun toAnchor() = "#$value"
+    fun toSelector() = "#$value"
     override fun toString() = value
 }

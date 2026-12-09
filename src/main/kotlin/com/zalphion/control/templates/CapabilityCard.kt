@@ -2,7 +2,7 @@ package com.zalphion.control.templates
 
 import kotlinx.html.*
 
-fun FlowContent.card(
+fun FlowContent.capabilityCard(
     header: (DIV.() -> Unit)? = null,
     title: (H3.() -> Unit)? = null,
     content: (P.() -> Unit)? = null,

@@ -21,9 +21,7 @@ private val SECTION_PRICING = SectionId("pricing")
 private val SECTION_COMPARE = SectionId("compare")
 private val SECTION_SDKS = SectionId("sdks")
 
-fun generateSite(
-    paddleConfig: PaddleConfig
-) = createHTML().html {
+fun generateSite(paddleConfig: PaddleConfig) = createHTML().html {
     head {
         boilerPlate()
 
@@ -40,26 +38,27 @@ fun generateSite(
 
         // Favicon
         link {
-            href = "assets/img/icon.svg"
+            href = "/static/img/icon.png"
             rel = "icon"
         }
         link {
-            href = "assets/img/icon.svg"
+            href = "/static/img/icon.png"
             rel = "apple-touch-icon"
         }
     }
 
     body {
         pageHeader(
-            LinkData("About", SECTION_ABOUT.toAnchor()),
-            LinkData("Features", SECTION_FEATURES.toAnchor()),
-            LinkData("SDKs", SECTION_SDKS.toAnchor()),
-            LinkData("Pricing", SECTION_PRICING.toAnchor()),
-            LinkData("Comparison", SECTION_COMPARE.toAnchor())
+            LinkData("About", SECTION_ABOUT.toSelector()),
+            LinkData("Features", SECTION_FEATURES.toSelector()),
+            LinkData("SDKs", SECTION_SDKS.toSelector()),
+            LinkData("Pricing", SECTION_PRICING.toSelector()),
+            LinkData("Comparison", SECTION_COMPARE.toSelector())
         )
 
         pageSection(SECTION_ABOUT, "About") {
             +DESCRIPTION
+            // TODO showcase video
         }
 
         pageSection(SECTION_FEATURES, "Features") {
@@ -80,15 +79,11 @@ fun generateSite(
         }
 
         pageFooter(
-            LinkData(label = "Site Repository", uri = "https://github.com/Zalphion", iconClass = "bi bi-github"),
+            LinkData(label = "Site Repository", uri = "https://github.com/Zalphion/Controwl-www", iconClass = "bi bi-github"),
             LinkData(label = "Terms of Service", uri = "/terms.html"),
             LinkData(label = "AI Policy", uri = "/ai.html"),
             LinkData(label = "Privacy Policy", uri = "/privacy.html")
         )
-
-        a(href = "#", classes = "scroll-top d-flex align-items-center justify-content-center") {
-            i("bi bi-arrow-up-short")
-        }
 
         boilerPlate(paddleConfig)
     }
