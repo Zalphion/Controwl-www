@@ -5,5 +5,3 @@ data class LinkData(
     val uri: String,
     val iconClass: String? = null
 )
-
-data class NavData(val name: String, val links: List<LinkData>)

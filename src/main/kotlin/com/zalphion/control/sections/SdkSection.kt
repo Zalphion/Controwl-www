@@ -1,56 +1,70 @@
 package com.zalphion.control.sections
 
-import com.zalphion.control.PolishLevel
-import com.zalphion.control.model.Background
-import com.zalphion.control.model.BadgeData
+import com.zalphion.control.Availability
+import com.zalphion.control.lib.cssStyle
 import com.zalphion.control.templates.statusTile
 import kotlinx.html.*
 
 fun FlowContent.sdkSection() {
-    div("row g-3 mt-2") {
-        sdkTile(
-            name = "Java/Kotlin (JVM)",
-            sdkUri = "https://github.com/Zalphion/Controwl-sdk-jvm",
-            iconUri = "/static/img/icon-kotlin.svg",
-            polishLevel = PolishLevel.Elite
+    div {
+        style = cssStyle(
+            "display" to "grid",
+            "grid-template-columns" to "repeat(auto-fit, minmax(250px, 1fr))",
+            "gap" to "1rem"
         )
-    }
-    div("row g-3 mt-2") {
-        sdkTile(
-            name = "Python",
-            sdkUri = "https://github.com/Zalphion/Controwl-sdk-python",
-            iconUri = "/static/img/icon-python.svg",
-            polishLevel = PolishLevel.Standard
-        )
-    }
-    div("row g-3 mt-2") {
-        sdkTile(
-            name = "Go",
-            sdkUri = "https://github.com/Zalphion/Controwl-sdk-go",
-            iconUri = "/static/img/icon-go.svg",
-            polishLevel = PolishLevel.Essential
-        )
-    }
 
+        a(href = "https://github.com/Zalphion/Controwl-sdk-jvm") {
+            target = "_blank"
+            statusTile(
+                title = "Kotlin / Java (JVM)",
+                iconUrl = "/static/img/icon-kotlin.svg",
+                badge = null
+            )
+        }
+        a(href = "https://github.com/Zalphion/Controwl-sdk-python") {
+            target = "_blank"
+            statusTile(
+                title = "Python",
+                iconUrl = "/static/img/icon-python.svg",
+                badge = Availability.InDevelopment.asBadge()
+            )
+        }
+        a(href = "https://github.com/Zalphion/Controwl-sdk-go") {
+            target = "_blank"
+            statusTile(
+                title = "Go",
+                iconUrl = "/static/img/icon-go.svg",
+                badge = Availability.Planned.asBadge()
+            )
+        }
+        statusTile(
+            title = "TypeScript / JavaScript (Node)",
+            iconUrl = "/static/img/icon-ts.svg",
+            badge = Availability.Planned.asBadge()
+        )
+        a(href = "https://github.com/Zalphion/Controwl-Server/issues/12") {
+            target = "_blank"
+            statusTile(
+                title = "Rust",
+                iconUrl = "/static/img/icon-rust.svg",
+                badge = Availability.Vote.asBadge()
+            )
+        }
+        a(href = "https://github.com/Zalphion/Controwl-Server/issues/14") {
+            target = "_blank"
+            statusTile(
+                title = "F# (.NET)",
+                iconUrl = "/static/img/icon-dotnet.svg",
+                badge = Availability.Vote.asBadge()
+            )
+        }
+        a(href = "https://github.com/Zalphion/Controwl-Server/issues/13") {
+            target = "_blank"
+            statusTile(
+                title = "Dart",
+                iconUrl = "/static/img/icon-dart.svg",
+                badge = Availability.Vote.asBadge()
+            )
+        }
+    }
 }
-
-private fun FlowContent.sdkTile(
-    name: String,
-    sdkUri: String,
-    iconUri: String,
-    polishLevel: PolishLevel
-) = a(href = sdkUri) {
-    statusTile(
-        title = name,
-        iconUrl = iconUri,
-        badge = BadgeData(
-            text = polishLevel.toString(),
-            background = when(polishLevel) {
-                PolishLevel.Essential -> Background.Light
-                PolishLevel.Standard -> Background.Info
-                PolishLevel.Elite -> Background.Primary
-            }
-        )
-    )
-}
-

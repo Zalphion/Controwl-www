@@ -240,7 +240,7 @@ private fun FlowContent.price(
         }
         div("price-footer") {
             a(classes = "btn") {
-                classes += if (recommended) "btn-price-primary" else "btn-price-secondary"
+                classes += if (recommended) "btn-primary" else "btn-secondary"
                 href = APP_URI
                 +"Get Started"
             }

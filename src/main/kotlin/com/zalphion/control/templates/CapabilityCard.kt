@@ -5,8 +5,7 @@ import kotlinx.html.*
 fun FlowContent.capabilityCard(
     header: (DIV.() -> Unit)? = null,
     title: (H3.() -> Unit)? = null,
-    content: (P.() -> Unit)? = null,
-    features: List<LI.() -> Unit> = emptyList(),
+    content: (DIV.() -> Unit)? = null,
     action: (DIV.() -> Unit)? = null,
 ) = div("capability-card") {
     if (header != null) {
@@ -20,15 +19,7 @@ fun FlowContent.capabilityCard(
     }
 
     if (content != null) {
-        p(block = content)
-    }
-
-    if (features.isNotEmpty()) {
-        ul("check-list") {
-            for (feature in features) {
-                li("bi bi-check2", block = feature)
-            }
-        }
+        div(block = content)
     }
 
     if (action != null) {
