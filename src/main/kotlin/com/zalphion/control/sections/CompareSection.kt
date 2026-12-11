@@ -40,7 +40,7 @@ fun FlowContent.compareSection() {
                 },
                 freePlan = "Hamstrung by the client limit; maximum 5 across all environments and developers",
                 pricing = "Cheap to get started, but scales heavily with instances and end-users",
-                selfHosted = "Not available",
+                selfHosted = "Not available.  Proxy Only.",
                 sdks = "Extensive Catalog",
                 action = {
                     a(classes = "btn-secondary") {

@@ -1,9 +1,12 @@
 package com.zalphion.control
 
 import com.zalphion.control.model.PaddleConfig
+import java.io.File
 
 fun main(args: Array<String>) {
-    val paddleConfig = when(val raw = args.firstOrNull()) {
+    val [paddleEnvironment, sitePath] = args
+
+    val paddleConfig = when(paddleEnvironment) {
         "sandbox" -> PaddleConfig(
             environment = "sandbox",
             clientToken = "test_8f0eb4bb9dab52d9e0b8852a4f8",
@@ -12,9 +15,11 @@ fun main(args: Array<String>) {
             hostedStandardPriceId = "pri_01kzew7q6bz24ykza6m1txdqjm",
             hostedUltimatePriceId = "pri_01kz1tsdd49ezbz8vwdewz2axp",
         )
-        else -> error("Unknown Paddle Environment: $raw")
+        else -> error("Unknown Paddle Environment: $paddleEnvironment")
     }
 
-    val indexHtml = generateSite(paddleConfig)
-    println(indexHtml)
+    val siteDir = File(sitePath)
+    siteDir.resolve("index.html").writeText(mainPage(paddleConfig))
+    siteDir.resolve("terms.html").writeText(termsPage())
+    siteDir.resolve("privacy.html").writeText(privacyPage())
 }

@@ -6,54 +6,30 @@ import com.zalphion.control.model.SectionId
 import com.zalphion.control.sections.compareSection
 import com.zalphion.control.sections.capabilitiesSection
 import com.zalphion.control.sections.pricingSection
+import com.zalphion.control.sections.regulatorySection
 import com.zalphion.control.sections.sdkSection
-import com.zalphion.control.templates.pageFooter
-import com.zalphion.control.templates.pageHeader
 import com.zalphion.control.templates.pageSection
-import com.zalphion.control.templates.boilerPlate
+import com.zalphion.control.templates.page
 import kotlinx.html.*
 import kotlinx.html.stream.createHTML
-import kotlinx.html.title
 
 private val SECTION_CAPABILITIES = SectionId("capabilities")
 private val SECTION_PRICING = SectionId("pricing")
 private val SECTION_COMPARE = SectionId("compare")
 private val SECTION_SDKS = SectionId("sdks")
+private val SECTION_REGULATORY = SectionId("regulatory")
 
-fun generateSite(paddleConfig: PaddleConfig) = createHTML().html {
-    head {
-        boilerPlate()
-
-        title {
-            +"$APP_NAME - $SUBTITLE"
-        }
-
-        meta(name = "description") {
-            content = DESCRIPTION
-        }
-        meta(name = "keywords") {
-            content = "TODO"
-        }
-
-        // Favicon
-        link {
-            href = "/static/img/icon.png"
-            rel = "icon"
-        }
-        link {
-            href = "/static/img/icon.png"
-            rel = "apple-touch-icon"
-        }
-    }
-
-    body {
-        pageHeader(
+fun mainPage(paddleConfig: PaddleConfig) = createHTML().html {
+    page(
+        subtitle = "Feature Flags for Developers",
+        links = listOf(
             LinkData("Capabilities", SECTION_CAPABILITIES.toSelector()),
             LinkData("SDKs", SECTION_SDKS.toSelector()),
             LinkData("Pricing", SECTION_PRICING.toSelector()),
-            LinkData("Comparison", SECTION_COMPARE.toSelector())
+            LinkData("Comparison", SECTION_COMPARE.toSelector()),
+            LinkData("Regulatory", SECTION_REGULATORY.toSelector()),
         )
-
+    ) {
         pageSection(
             sectionId = SECTION_CAPABILITIES,
             title = "Capabilities",
@@ -78,13 +54,8 @@ fun generateSite(paddleConfig: PaddleConfig) = createHTML().html {
             compareSection()
         }
 
-        pageFooter(
-            LinkData(label = "Site Repository", uri = "https://github.com/Zalphion/Controwl-www", iconClass = "bi bi-github"),
-            LinkData(label = "Terms of Service", uri = "/terms.html"),
-            LinkData(label = "AI Policy", uri = "/ai.html"),
-            LinkData(label = "Privacy Policy", uri = "/privacy.html")
-        )
-
-        boilerPlate(paddleConfig)
+        pageSection(SECTION_REGULATORY, "Regulatory") {
+            regulatorySection()
+        }
     }
 }

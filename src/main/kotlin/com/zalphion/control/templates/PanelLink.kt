@@ -3,7 +3,7 @@ package com.zalphion.control.templates
 import com.zalphion.control.model.BadgeData
 import kotlinx.html.*
 
-fun FlowContent.featureHeader(
+fun FlowContent.navLink(
     title: String,
     subtitle: String? = null,
     iconClass: String? = null,

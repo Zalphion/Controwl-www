@@ -1,6 +1,5 @@
 import com.sass_lang.embedded_protocol.OutputStyle
 import io.freefair.gradle.plugins.sass.SassCompile
-import java.io.FileOutputStream
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -14,6 +13,7 @@ repositories {
 
 dependencies {
     implementation(libs.kotlinx.html)
+    implementation(libs.commonmark)
 
     runtimeOnly(libs.webjars.alpinejs)
     runtimeOnly(libs.webjars.bootstrap)
@@ -21,36 +21,34 @@ dependencies {
 }
 
 val siteDir = layout.buildDirectory.dir("site")
-val indexHtml = siteDir.map { it.file("index.html") }
 
 abstract class GenerateHtmlTask : JavaExec() {
     @get:Input
     @get:Option(option = "environment", description = "Configures the Paddle billing environment (e.g. sandbox, live)")
     abstract val paddleEnvironment: Property<String>
 
+    @get:OutputDirectory
+    abstract val siteDirectory: DirectoryProperty
+
     init {
         paddleEnvironment.convention("sandbox")
         argumentProviders.add(CommandLineArgumentProvider {
-            listOf(paddleEnvironment.get())
+            listOf(paddleEnvironment.get(), siteDirectory.get().asFile.absolutePath)
         })
     }
 }
 
-val generateHtml = tasks.register<GenerateHtmlTask>("generateHtml") {
+val html = tasks.register<GenerateHtmlTask>("html") {
     group = "site"
     description = "Generate index.html in site dir"
+
+    siteDirectory.set(siteDir)
 
     classpath = sourceSets.main.get().runtimeClasspath
     mainClass.set("com.zalphion.control.MainKt")
 
     inputs.files(sourceSets.main.get().allSource)
-    outputs.file(indexHtml)
-
-    doFirst {
-        val indexFile = indexHtml.get().asFile
-        indexFile.parentFile.mkdirs()
-        standardOutput = FileOutputStream(indexFile)
-    }
+    outputs.dir(siteDir)
 }
 
 data class WebjarRule(
@@ -114,7 +112,7 @@ val static = tasks.register<Sync>("static") {
 }
 
 tasks.build {
-    dependsOn(generateHtml, static, scss)
+    dependsOn(html, static, scss)
 }
 
 val serve = tasks.register<Exec>("serve") {

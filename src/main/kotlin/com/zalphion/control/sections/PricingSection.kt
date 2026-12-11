@@ -49,6 +49,11 @@ fun FlowContent.pricingSection(
         }
     }"""
     xInit = """
+        Paddle.Environment.set('${config.environment}')
+        Paddle.Initialize({
+            token: '${config.clientToken}'
+        })
+        
         Paddle.PricePreview({
             items: [
                 { priceId: '${config.cloudStandardPriceId}', quantity: 1 },

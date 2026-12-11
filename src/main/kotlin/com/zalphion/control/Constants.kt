@@ -4,8 +4,6 @@ import com.zalphion.control.model.Background
 import com.zalphion.control.model.BadgeData
 
 const val APP_NAME = "Controwl"
-const val SUBTITLE = "Feature Flags for Developers"
-const val TAGLINE = "Pragmatic releases behoove you"
 const val CORPORATION_NAME = "Zalphion Systems Inc."
 
 const val DESCRIPTION = (
