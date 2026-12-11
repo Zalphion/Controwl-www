@@ -5,7 +5,7 @@ import com.zalphion.control.lib.alpineOnClick
 import com.zalphion.control.lib.ariaRole
 import com.zalphion.control.lib.xData
 import com.zalphion.control.templates.buildButton
-import com.zalphion.control.templates.buildPanelCard
+import com.zalphion.control.templates.panelCard
 import com.zalphion.control.templates.listBuilder
 import com.zalphion.control.templates.navLink
 import kotlinx.html.*
@@ -51,8 +51,12 @@ fun FlowContent.regulatorySection() = div("row g-4") {
 
     div("col-lg-9") {
         div("tab-content") {
-            buildPanelCard("AI Policy") {
-                showExpression("selected == 'noslop'")
+            style = "display: grid;"
+            panelCard("AI Policy") {
+                card {
+                    style = "grid-area: 1 / 1;"
+                    attributes["x-bind:class"] = "selected === 'noslop' ? 'visible z-1' : 'invisible pe-none z-0'"
+                }
                 badge {
                     a(href = "https://brainmade.org") {
                         target = "_blank"
@@ -84,8 +88,11 @@ Almost all work is performed by hand, where AI assists only with small isolated 
                     }
                 }
             }
-            buildPanelCard("Terms of Service") {
-                showExpression("selected == 'terms'")
+            panelCard("Terms of Service") {
+                card {
+                    style = "grid-area: 1 / 1;"
+                    attributes["x-bind:class"] = "selected === 'terms' ? 'visible z-1' : 'invisible pe-none z-0'"
+                }
                 badge {
                     buildButton(
                         text = "Read Full Document",
@@ -110,8 +117,11 @@ Almost all work is performed by hand, where AI assists only with small isolated 
                     }
                 }
             }
-            buildPanelCard("Privacy Policy") {
-                showExpression("selected == 'privacy'")
+            panelCard("Privacy Policy") {
+                card {
+                    style = "grid-area: 1 / 1;"
+                    attributes["x-bind:class"] = "selected === 'privacy' ? 'visible z-1' : 'invisible pe-none z-0'"
+                }
                 badge {
                     buildButton(
                         text = "Read Full Document",
