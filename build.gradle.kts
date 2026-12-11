@@ -14,6 +14,7 @@ repositories {
 dependencies {
     implementation(libs.kotlinx.html)
     implementation(libs.commonmark)
+    implementation(libs.argo)
 
     runtimeOnly(libs.webjars.alpinejs)
     runtimeOnly(libs.webjars.bootstrap)

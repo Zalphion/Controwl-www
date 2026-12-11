@@ -1,45 +1,27 @@
 package com.zalphion.control.templates
 
+import argo.JsonGenerator
 import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
 import com.zalphion.control.CORPORATION_NAME
 import com.zalphion.control.DESCRIPTION
+import com.zalphion.control.KEYWORDS
+import com.zalphion.control.STRUCTURED_DATA
+import com.zalphion.control.lib.property
 import com.zalphion.control.model.LinkData
 import kotlinx.html.*
 
 fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> Unit) {
+    val titleText = if (subtitle != null) "$APP_NAME - $subtitle" else APP_NAME
     head {
-        boilerPlate()
-
+        boilerPlate(titleText)
         title {
-            +if (subtitle != null) {
-                "$APP_NAME - $subtitle"
-            } else {
-                APP_NAME
-            }
-        }
-
-        meta(name = "description") {
-            content = DESCRIPTION
-        }
-        meta(name = "keywords") {
-            content = "TODO" // TODO
-        }
-
-        // Favicon
-        link {
-            href = "/static/img/icon.png"
-            rel = "icon"
-        }
-        link {
-            href = "/static/img/icon.png"
-            rel = "apple-touch-icon"
+            +titleText
         }
     }
 
     body {
-        header {
-            classes += "header d-flex align-items-center sticky-top"
+        header("header d-flex align-items-center sticky-top") {
             id = "header"
 
             div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
@@ -86,6 +68,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
                 div("col-md-6 order-1 order-md-2") {
                     div("links") {
                         a(href = "https://github.com/Zalphion/Controwl-www") {
+                            target = "_blank"
                             i("bi bi-github me-2")
                             +"Site Repository"
                         }
@@ -104,10 +87,47 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
     }
 }
 
-private fun HEAD.boilerPlate() {
+private fun HEAD.boilerPlate(title: String) {
     meta { charset = "utf-8" }
     meta(name = "viewport") {
         content = "width=device-width, initial-scale=1.0"
+    }
+
+    meta(name = "description") {
+        content = DESCRIPTION
+    }
+    meta(name = "keywords") {
+        content = KEYWORDS.joinToString(",")
+    }
+
+    meta {
+        property = "og:title"
+        content = title
+    }
+    meta {
+        property = "og:description"
+        content = DESCRIPTION
+    }
+
+    meta {
+        property = "og:type"
+        content = "website"
+    }
+
+    script(type = "application/ld+json") {
+        unsafe {
+            +JsonGenerator().generate(STRUCTURED_DATA)
+        }
+    }
+
+    // Favicon
+    link {
+        href = "/static/img/icon.png"
+        rel = "icon"
+    }
+    link {
+        href = "/static/img/icon.png"
+        rel = "apple-touch-icon"
     }
 
     // Fonts

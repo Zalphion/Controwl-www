@@ -214,7 +214,7 @@ even if we have been advised of the possibility of such damages.
 To the maximum extent permitted by applicable law, our total aggregate liability arising out of or relating to the
 Service or these Terms will not exceed the greater of:
 
-- CAD $100; or
+- CAD €100; or
 - The total fees paid by you for the Service during the 12 months preceding the event giving rise to the claim.
 
 Nothing in these Terms excludes or limits liability that cannot legally be excluded or limited under applicable law.

@@ -3,6 +3,8 @@ package com.zalphion.control
 import com.zalphion.control.model.PaddleConfig
 import java.io.File
 
+private const val DOCTYPE = "<!DOCTYPE html>"
+
 fun main(args: Array<String>) {
     val [paddleEnvironment, sitePath] = args
 
@@ -19,7 +21,7 @@ fun main(args: Array<String>) {
     }
 
     val siteDir = File(sitePath)
-    siteDir.resolve("index.html").writeText(mainPage(paddleConfig))
-    siteDir.resolve("terms.html").writeText(termsPage())
-    siteDir.resolve("privacy.html").writeText(privacyPage())
+    siteDir.resolve("index.html").writeText("$DOCTYPE\n${mainPage(paddleConfig)}")
+    siteDir.resolve("terms.html").writeText("$DOCTYPE\n${termsPage()}")
+    siteDir.resolve("privacy.html").writeText("$DOCTYPE\n${privacyPage()}")
 }

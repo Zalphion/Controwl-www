@@ -13,35 +13,16 @@ import kotlinx.html.p
 import kotlinx.html.visit
 import kotlin.collections.joinToString
 import kotlin.collections.set
-import kotlin.text.orEmpty
 
 fun FlowContent.alpineOnClick(js: String) {
     attributes["@click"] = js
 }
 
-var HTMLTag.xModel: String?
-    get() = attributes["x-model"]
-    set(value) { attributes["x-model"] = value.orEmpty() }
-
-var HTMLTag.xModelNumber: String?
-    get() = attributes["x-model.number"]
-    set(value) { attributes["x-model.number"] = value.orEmpty() }
-
-var HTMLTag.xData: String?
-    get() = attributes["x-data"]
-    set(value) { attributes["x-data"] = value.orEmpty() }
-
-var HTMLTag.xText: String?
-    get() = attributes["x-text"]
-    set(value) { if (value != null) attributes["x-text"] = value else attributes.remove("x-text") }
-
-var HTMLTag.xShow: String?
-    get() = attributes["x-show"]
-    set(value) { if (value != null) attributes["x-show"] = value else attributes.remove("x-show") }
-
-var HTMLTag.xInit: String?
-    get() = attributes["x-init"]
-    set(value) { if (value != null) attributes["x-init"] = value else attributes.remove("x-init") }
+var HTMLTag.xModel by stringAttribute("x-model")
+var HTMLTag.xData by stringAttribute("x-data")
+var HTMLTag.xText by stringAttribute("x-text")
+var HTMLTag.xShow by stringAttribute("x-show")
+var HTMLTag.xInit by stringAttribute("x-init")
 
 class TEMPLATE(
     initialAttributes : Map<String, String>,
@@ -102,13 +83,6 @@ fun HTMLTag.xIfTag(ifExpression: String, block: TEMPLATE.() -> Unit): AlpineIfTa
         block(this)
     }
     return AlpineIfTagBuilder(ifExpression, this)
-}
-
-fun FlowContent.xFor(forExpression: String, block: TEMPLATE.() -> Unit) {
-    flowTemplate {
-        attributes["x-for"] = forExpression
-        block(this)
-    }
 }
 
 fun FlowContent.alpineDebugXData(debug: Boolean = true) {

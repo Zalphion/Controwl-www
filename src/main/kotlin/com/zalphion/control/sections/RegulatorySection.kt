@@ -58,7 +58,7 @@ fun FlowContent.regulatorySection() = div("row g-4") {
                     attributes["x-bind:class"] = "selected === 'noslop' ? 'visible z-1' : 'invisible pe-none z-0'"
                 }
                 badge {
-                    a(href = "https://brainmade.org") {
+                    a(href = "https://brainmade.org", classes = "btn-secondary") {
                         target = "_blank"
                         img {
                             src = "/static/img/logo-brainmade.svg"
