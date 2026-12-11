@@ -10,21 +10,23 @@ const val APP_NAME = "Controwl"
 const val CORPORATION_NAME = "Zalphion Systems Inc."
 
 const val DESCRIPTION = "$APP_NAME is a Feature Flags developer tool, helping developers and product managers control " +
-    "feature rollout, for safer and more targeted releases. " +
-    "Available as a fully-managed SaaS, or self-hosted for maximal control."
+    "feature rollout, for safer and more targeted releases. Available with a generous free tier in the cloud, or self-hosted."
 
 const val APP_URI = "https://app.controwl.dev"
 
 val KEYWORDS = listOf(
     "feature flags",
+    "feature toggles",
     "feature flag service",
     "remote configuration",
     "self-hosted feature flags",
     "launch darkly alternative",
     "config cat alternative",
     "unleash alternative",
-    "developer tools",
-    "branch by abstraction"
+    "developer tool",
+    "branch by abstraction",
+    "free feature flag",
+    "free tier"
 )
 
 enum class Availability(val label: String) {
