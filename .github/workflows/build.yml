@@ -6,9 +6,9 @@ jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
-    permissions: # Required for AWS OIDC authentication
-      id-token: write
-      contents: read
+    permissions:
+      id-token: write # Required for AWS OIDC authentication
+      contents: read # Required to checkout the code
     steps:
       - name: Checkout latest code
         uses: actions/checkout@v7
@@ -17,7 +17,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           java-version: 27
-          distribution: corretto # Temurin doesn't have modules available, which are needed for proguard
+          distribution: temurin
           cache: gradle
 
       - name: Setup Gradle
@@ -43,7 +43,7 @@ jobs:
           echo "DIST_ID=$DIST_ID" >> $GITHUB_ENV
 
       - name: Sync Bucket
-        run : aws s3 sync build/dist s3://${{ env.BUCKET_NAME }} --delete
+        run : aws s3 sync build/site s3://${{ env.BUCKET_NAME }} --delete
 
       - name: Invalidate Distribution
         run: aws cloudfront create-invalidation --distribution-id ${{ env.DIST_ID }} --paths "/*"
