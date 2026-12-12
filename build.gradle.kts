@@ -65,7 +65,7 @@ val scss = tasks.register<SassCompile>("scss") {
 
     source = fileTree("src/main/scss")
 
-    destinationDir = siteDir.map { it.dir("static/css") }.get().asFile
+    destinationDir = layout.buildDirectory.dir("css")
 
     outputStyle = OutputStyle.COMPRESSED
 }
@@ -79,7 +79,11 @@ val webjarRules = listOf(
 val static = tasks.register<Sync>("static") {
     group = "site"
     description = "Copy assets to site dir"
+    dependsOn(scss)
 
+    from(scss) {
+        into("css")
+    }
     from("src/main/img") {
         into("img")
     }
@@ -113,7 +117,7 @@ val static = tasks.register<Sync>("static") {
 }
 
 tasks.build {
-    dependsOn(html, static, scss)
+    dependsOn(html, static)
 }
 
 val serve = tasks.register<Exec>("serve") {
