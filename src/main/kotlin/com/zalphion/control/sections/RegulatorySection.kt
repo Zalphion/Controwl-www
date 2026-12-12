@@ -102,12 +102,22 @@ Almost all work is performed by hand, where AI assists only with small isolated 
                 }
                 body {
                     listBuilder {
-                        item {
-                            +"Currently provided \"as-is\".  Vote for and comment on the "
-                            a(href = "https://github.com/Zalphion/Controwl-Server/issues/16") {
-                                target = "_blank"
-                                i("bi bi-github me-1")
-                                +"SLA Feature Request"
+                        with {
+                            li { // wrap by element if necessary, not within the element
+                                i("bi bi-check2")
+                                div("d-flex flex-wrap") {
+                                    span("me-1") { // text needs a span or else it's an anonymous flex item
+                                        +"Currently provided \"as-is\".  Vote for and comment on the "
+                                    }
+                                    a(
+                                        href = "https://github.com/Zalphion/Controwl-Server/issues/16",
+                                        classes = "text-nowrap"
+                                    ) {
+                                        target = "_blank"
+                                        i("bi bi-github me-1")
+                                        +"SLA Feature Request"
+                                    }
+                                }
                             }
                         }
                         item("Each SDK takes great care to insolate your application from faults")

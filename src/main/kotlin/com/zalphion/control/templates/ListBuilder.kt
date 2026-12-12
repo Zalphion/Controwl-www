@@ -9,24 +9,24 @@ fun FlowContent.listBuilder(defaultIcon: String? = "bi bi-check", block: ListBui
 @HtmlTagMarker
 class ListBuilder(
     private var defaultIcon: String?,
-    private var attrs: MutableList<UL.() -> Unit> = mutableListOf(),
-    private val bullets: MutableList<LI.() -> Unit> = mutableListOf()
+    private var operations: MutableList<UL.() -> Unit> = mutableListOf(),
 ) {
-    fun item(iconClass: String? = defaultIcon, content: LI.() -> Unit) {
-        bullets += {
+    fun item(iconClass: String? = defaultIcon, content: LI.() -> Unit) = with {
+        li {
             iconClass?.also {
                 i(classes = it)
             }
             content()
         }
     }
+
     fun item(text: String) = item { +text }
 
-    fun with(block: UL.() -> Unit) = attrs.plusAssign(block)
+    fun with(block: UL.() -> Unit) = operations.plusAssign(block)
 
     fun build(flow: FlowContent) = flow.ul("check-list list-unstyled") {
-        for (bullet in this@ListBuilder.bullets) {
-            li(block = bullet)
+        for (op in this@ListBuilder.operations) {
+            op()
         }
     }
 }

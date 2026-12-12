@@ -29,6 +29,8 @@ class PanelCardBuilder(
 
         div("panel-body d-flex flex-column justify-content-start") {
             div("d-flex justify-content-between align-items-center mb-3") {
+                classes += "flex-wrap" // wrap the whole badge onto a newline on narrow screens, rather than split the badge
+
                 h3 { +this@PanelCardBuilder.title }
                 this@PanelCardBuilder.badge?.also {
                     span(block = it)

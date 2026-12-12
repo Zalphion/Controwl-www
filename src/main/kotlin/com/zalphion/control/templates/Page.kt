@@ -35,17 +35,19 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
                     }
                 }
 
-                nav("navmenu") {
-                    ul {
-                        for ((label, uri) in links) {
-                            li {
-                                a(href = uri) {
-                                    +label
+                if (links.isNotEmpty()) {
+                    nav("navmenu") {
+                        ul {
+                            for ((label, uri) in links) {
+                                li {
+                                    a(href = uri) {
+                                        +label
+                                    }
                                 }
                             }
                         }
+                        i("mobile-nav-toggle d-xl-none bi bi-list")
                     }
-                    i("mobile-nav-toggle d-xl-none bi bi-list")
                 }
 
                 a(classes = "btn-getstarted") {
