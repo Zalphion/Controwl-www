@@ -28,7 +28,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
                 a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
                     href = "index.html"
                     img {
-                        src = "/static/img/icon.png"
+                        src = "/static/img/icon-controwl-light.svg"
                     }
                     h1("sitename") {
                         +APP_NAME
@@ -124,11 +124,11 @@ private fun HEAD.boilerPlate(title: String) {
 
     // Favicon
     link {
-        href = "/static/img/icon.png"
+        href = "/static/img/icon-controwl-auto.svg"
         rel = "icon"
     }
     link {
-        href = "/static/img/icon.png"
+        href = "/static/img/icon-controwl-auto.svg"
         rel = "apple-touch-icon"
     }
 

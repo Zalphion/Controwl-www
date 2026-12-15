@@ -83,7 +83,7 @@ fun FlowContent.compareSection() {
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
                         img {
-                            src = "/static/img/icon.png"
+                            src = "/static/img/icon-controwl-light.svg"
                             height = "32px"
                         }
                         h3("mb-0") {

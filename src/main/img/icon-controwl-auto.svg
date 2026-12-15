@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="#000" class="controwl-icon">
+    <title>Controwl Icon - Auto Themed</title>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            .controwl-icon { fill: #fff; }
+        }
+    </style>
+    <path fill-rule="evenodd" d="
+        M28 0 H100 Q128 0 128 28 V100 Q128 128 100 128 H28 Q0 128 0 100 V28 Q0 0 28 0 Z
+        M16 10 L43 41 Q64 35 85 41 L112 10
+        L106 39 L97 46 L79 53 L64 63 L49 53 L31 46 L22 39 Z
+        M33 51 C24 61 31 78 44 78 C50 78 55 74 59 68
+        L54 79 L64 96 L74 79 L69 68 C73 74 78 78 84 78 C97 78 104 61 95 51
+        L108 63 L115 90 L101 84 L106 90 L81 106 L64 113
+        L47 106 L22 90 L27 84 L13 90 L20 63 Z
+        M36.9 53.55 L42.1 56.95 A4.5 4.5 0 1 0 48.6 61.2 L55.1 65.45 A11.6 11.6 0 1 1 36.9 53.55 Z
+        M91.1 53.55 L85.9 56.95 A4.5 4.5 0 1 1 79.4 61.2 L72.9 65.45 A11.6 11.6 0 1 0 91.1 53.55 Z
+    "/>
+</svg>
